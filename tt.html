@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GemWorky - Digital Solutions for Jewelers</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    
+    <!-- FONTS: Plus Jakarta Sans (Body) + Courgette (Headings) -->
+    <link href="https://fonts.googleapis.com/css2?family=Courgette&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- RESET & VARIABLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0fbcf9;
+            --secondary: #4bcffa;
+            --dark: #1a1a2e;
+            --darker: #16213e;
+            --text: #ffffff;
+            --light-text: #e0e0e0;
+            --glass-bg: rgba(20, 20, 30, 0.8);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --electric-blue: #00f2ff;
+            --accent-purple: #9b59b6;
+            --footer-bg: #0b0c14; /* Very dark blue/black for footer base */
+        }
+
+        body {
+            color: var(--text);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: var(--darker);
+            -webkit-font-smoothing: antialiased;
+            font-size: 18px; 
+            line-height: 1.6;
+        }
+
+        /* --- BACKGROUND EFFECTS --- */
+        .electric-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            z-index: -4;
+        }
+        
+        .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 2; }
+
+        /* --- HEADING STYLES (COURGETTE FONT) --- */
+        h1, h2, h3, h4, h5, h6, .logo, .nav-logo-text { 
+            font-family: 'Courgette', cursive; 
+            font-weight: bold; 
+        }
+
+        /* --- HEADER --- */
+        header {
+            padding: 25px 0;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(26, 26, 46, 0.8);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .navbar { display: flex; justify-content: space-between; align-items: center; }
+
+        .logo { font-size: 32px; display: flex; align-items: center; color: white; letter-spacing: 1px; }
+        .logo i { color: var(--primary); margin-right: 10px; font-size: 36px; }
+        .logo img { height: 60px; }
+
+        .nav-links { display: flex; list-style: none; align-items: center; }
+        .nav-links li { margin-left: 35px; position: relative; }
+        .nav-links a { color: var(--light-text); text-decoration: none; font-weight: 500; transition: color 0.3s; font-size: 1rem; letter-spacing: 0.5px; }
+        .nav-links a:hover { color: var(--primary); }
+
+        .cta-button {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+            color: white;
+            border: none;
+            padding: 16px 40px; 
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(155, 89, 182, 0.3);
+            margin-left: 25px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .cta-button:hover { transform: translateY(-3px); box-shadow: 0 0 25px rgba(155, 89, 182, 0.6); }
+
+        /* --- HERO SECTION --- */
+        .hero { 
+            min-height: 100vh; 
+            display: flex; 
+            align-items: center; 
+            padding-top: 120px; 
+            position: relative; 
+            overflow: hidden;
+        }
+
+        /* --- BACKGROUND SLIDER STYLES --- */
+        .hero-bg-slider {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .hero-bg-slide {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            transform: scale(1.1);
+            animation: bgZoom 10s infinite alternate;
+        }
+
+        .hero-bg-slide.active { opacity: 1; }
+
+        @keyframes bgZoom {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        /* Dark Overlay */
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(26, 26, 46, 0.7); 
+            z-index: -1;
+            backdrop-filter: blur(3px);
+        }
+
+        /* CENTERED LAYOUT */
+        .hero-content { 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            text-align: center; 
+            width: 100%;
+            position: relative;
+        }
+
+        /* NEW: GLASS CARD EFFECT FOR TEXT */
+        .hero-glass-card {
+            background: rgba(255, 255, 255, 0.03); 
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 60px 40px;
+            border-radius: 24px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            max-width: 1000px;
+            margin: 0 auto;
+            z-index: 2;
+            transition: transform 0.3s ease;
+        }
+        
+        .hero-glass-card:hover {
+            border-color: rgba(255,255,255,0.25);
+        }
+
+        .hero-text { z-index: 3; }
+
+        .typewriter-container { min-height: 6.5rem; margin-bottom: 30px; }
+        .typewriter h1 {
+            font-size: 5.5rem; 
+            line-height: 1.1; 
+            font-weight: bold;
+            background: linear-gradient(to right, #fff, #0fbcf9);
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent;
+            display: inline-block; 
+            letter-spacing: -1px;
+            text-shadow: 0 0 30px rgba(15, 188, 249, 0.3);
+        }
+        .cursor { display: inline-block; width: 5px; background-color: var(--primary); animation: blink 1s infinite; }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+        .hero p { 
+            font-size: 1.5rem; 
+            margin-bottom: 45px; 
+            color: #dfe6e9; 
+            line-height: 1.8; 
+            letter-spacing: 0.5px; 
+            max-width: 750px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 400; 
+        }
+
+        .hero-buttons { display: flex; gap: 25px; justify-content: center; flex-wrap: wrap; }
+        .secondary-button {
+            background: rgba(255,255,255,0.1); 
+            backdrop-filter: blur(10px); 
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3); 
+            padding: 16px 40px; 
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer; 
+            transition: all 0.3s; 
+            text-decoration: none;
+            font-size: 1.1rem;
+        }
+        .secondary-button:hover { 
+            background: rgba(15, 188, 249, 0.15); 
+            border-color: var(--primary); 
+            box-shadow: 0 0 15px rgba(15, 188, 249, 0.3);
+        }
+
+        /* NEW: SCROLL DOWN ANIMATION */
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 10;
+            animation: bounce 2s infinite;
+        }
+        .scroll-down:hover { color: var(--primary); }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateX(-50%) translateY(0);}
+            40% {transform: translateX(-50%) translateY(-10px);}
+            60% {transform: translateX(-50%) translateY(-5px);}
+        }
+
+        /* --- SERVICES SECTION --- */
+        .services { padding: 120px 0; position: relative; background: #121225; }
+        .section-title { text-align: center; margin-bottom: 90px; }
+        .section-title h2 {
+            font-size: 3.5rem; margin-bottom: 20px;
+            background: linear-gradient(to right, #fff, #0fbcf9);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            letter-spacing: 1px; 
+        }
+        .section-title p { color: #b2bec3; max-width: 600px; margin: 0 auto; font-weight: 400; font-size: 1.15rem; }
+
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 35px; }
+
+        .unique-card {
+            position: relative; height: 350px; border-radius: 12px; overflow: hidden;
+            cursor: pointer; transition: transform 0.4s ease, box-shadow 0.4s ease;
+            background-color: #1e1e2e; background-size: cover; background-position: center;
+        }
+        .card-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.8), rgba(0,0,0,0.6)); z-index: 1;
+            transition: background 0.4s ease;
+        }
+        .unique-card:hover .card-overlay { background: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.2)); }
+        .unique-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: inherit; background-size: cover; background-position: center; z-index: 0;
+            transition: transform 0.6s ease;
+        }
+        .unique-card:hover::before { transform: scale(1.1); }
+        .unique-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6); }
+
+        .border-line {
+            position: absolute; background: var(--primary); z-index: 10;
+            transition: all 0.4s ease; opacity: 0;
+        }
+        .bl-top { top: 0; left: 0; width: 0; height: 3px; }
+        .bl-right { top: 0; right: 0; width: 3px; height: 0; transition-delay: 0.1s; }
+        .bl-bottom { bottom: 0; right: 0; width: 0; height: 3px; transition-delay: 0.2s; }
+        .bl-left { bottom: 0; left: 0; width: 3px; height: 0; transition-delay: 0.3s; }
+        .unique-card:hover .bl-top, .unique-card:hover .bl-right, .unique-card:hover .bl-bottom, .unique-card:hover .bl-left { opacity: 1; }
+        .unique-card:hover .bl-top { width: 100%; }
+        .unique-card:hover .bl-right { height: 100%; }
+        .unique-card:hover .bl-bottom { width: 100%; }
+        .unique-card:hover .bl-left { height: 100%; }
+
+        .card-content {
+            position: relative; z-index: 5; padding: 35px; height: 100%;
+            display: flex; flex-direction: column; justify-content: flex-end; color: white;
+        }
+        .icon-box {
+            width: 65px; height: 65px; background: rgba(15, 188, 249, 0.2);
+            border: 1px solid var(--primary); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; margin-bottom: 25px;
+            font-size: 26px; color: var(--primary); transition: all 0.5s ease;
+        }
+        .unique-card:hover .icon-box {
+            background: var(--primary); color: #000;
+            transform: rotateY(360deg) scale(1.1); box-shadow: 0 0 20px var(--primary);
+        }
+        .unique-card h3 {
+            font-size: 2rem; margin-bottom: 12px; text-shadow: 0 2px 4px rgba(0,0,0,0.8); 
+        }
+        .unique-card p {
+            font-size: 1rem; color: #ddd; line-height: 1.7; opacity: 0.9; text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about-section {
+            padding: 140px 0;
+            position: relative;
+            overflow: hidden;
+            background-image: url('https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?q=80&w=1000&auto=format&fit=crop');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        .about-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to right, rgba(26, 26, 46, 0.98), rgba(26, 26, 46, 0.8), rgba(26, 26, 46, 0.6));
+            z-index: 1;
+        }
+        .about-content-wrapper {
+            position: relative; z-index: 2; max-width: 800px; margin: 0 auto;
+        }
+        .about-content-wrapper h2 {
+            font-size: 4rem; margin-bottom: 35px; color: white; line-height: 1.1;
+        }
+        .about-content-wrapper h2 span { color: var(--primary); font-style: italic; }
+        .about-content-wrapper p { font-size: 1.2rem; line-height: 2; color: #e0e0e0; margin-bottom: 30px; font-weight: 400; }
+
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 60px; }
+        .stat-item {
+            background: rgba(0,0,0,0.4); backdrop-filter: blur(5px);
+            padding: 40px; border-radius: 15px; text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: transform 0.3s;
+        }
+        .stat-item:hover { transform: translateY(-5px); background: rgba(0,0,0,0.6); }
+        .stat-item h3 { font-size: 3rem; color: var(--primary); margin-bottom: 10px; }
+        .stat-item p { font-size: 1rem; margin: 0; text-transform: uppercase; letter-spacing: 1px; color: var(--light-text); }
+
+        /* --- DYNAMIC STATS SECTION --- */
+        .stats-section {
+            padding: 120px 0; position: relative; background: #121225; 
+        }
+
+        .stats-section::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+            mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+        }
+
+        .stats-container {
+            width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 2;
+        }
+
+        .stats-header { text-align: center; margin-bottom: 70px; }
+
+        .stats-title {
+            font-family: 'Courgette', cursive;
+            font-size: 3.5rem; font-weight: bold; margin-bottom: 15px;
+            background: linear-gradient(135deg, #ffffff 0%, #a29bfe 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(162, 155, 254, 0.3); letter-spacing: 1px;
+        }
+
+        .stats-subtitle { font-size: 1.2rem; color: #b2bec3; max-width: 600px; margin: 0 auto; position: relative; display: inline-block; }
+        .stats-subtitle::after {
+            content: ''; display: block; width: 60px; height: 3px;
+            background: linear-gradient(to right, #a29bfe, #6c5ce7);
+            margin: 15px auto 0; border-radius: 2px;
+        }
+
+        .new-stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.02); backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px; padding: 40px 25px; text-align: center; position: relative;
+            transition: all 0.4s ease; overflow: hidden; box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px); background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 20px 40px rgba(162, 155, 254, 0.15); border-color: rgba(162, 155, 254, 0.3);
+        }
+
+        .stat-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 0; height: 0;
+            border-style: solid; border-width: 15px 15px 0 0; border-color: #ff4757 transparent transparent transparent; transition: all 0.3s ease;
+        }
+        .stat-card::after {
+            content: ''; position: absolute; bottom: 0; right: 0; width: 0; height: 0;
+            border-style: solid; border-width: 0 0 15px 15px; border-color: transparent transparent #ff4757 transparent; transition: all 0.3s ease;
+        }
+        .corner-tr { position: absolute; top: 0; right: 0; width: 10px; height: 10px; border-top: 2px solid rgba(255, 71, 87, 0.5); border-right: 2px solid rgba(255, 71, 87, 0.5); border-top-right-radius: 15px; }
+        .corner-bl { position: absolute; bottom: 0; left: 0; width: 10px; height: 10px; border-bottom: 2px solid rgba(255, 71, 87, 0.5); border-left: 2px solid rgba(255, 71, 87, 0.5); border-bottom-left-radius: 15px; }
+
+        .stat-card:hover::before { border-width: 25px 25px 0 0; }
+        .stat-card:hover::after { border-width: 0 0 25px 25px; }
+
+        .icon-wrapper {
+            width: 70px; height: 70px; margin: 0 auto 20px; background: rgba(162, 155, 254, 0.1);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center; position: relative;
+            border: 1px solid rgba(162, 155, 254, 0.2); transition: all 0.4s ease;
+        }
+
+        .icon-wrapper::after {
+            content: ''; position: absolute; width: 100%; height: 100%; border-radius: 50%;
+            border: 1px dashed #a29bfe; animation: spinRing 10s linear infinite; opacity: 0.4;
+        }
+
+        .stat-card:hover .icon-wrapper {
+            background: #a29bfe; transform: scale(1.1); box-shadow: 0 0 20px rgba(162, 155, 254, 0.4);
+        }
+
+        .stat-card:hover .icon-wrapper::after { border-color: #fff; opacity: 0.8; }
+
+        .stat-icon { font-size: 1.8rem; color: #a29bfe; transition: color 0.3s; z-index: 2; }
+        .stat-card:hover .stat-icon { color: #fff; }
+
+        .stat-number {
+            font-family: 'Courgette', cursive; font-size: 3.5rem; font-weight: bold; margin-bottom: 5px;
+            background: linear-gradient(to right, #ffffff, #a29bfe);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1;
+        }
+
+        .stat-label { font-size: 1rem; color: #dfe6e9; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+        .stat-divider { width: 40px; height: 3px; background: linear-gradient(to right, #a29bfe, transparent); margin: 15px auto 0; border-radius: 2px; opacity: 0.5; transition: width 0.3s ease; }
+        .stat-card:hover .stat-divider { width: 80px; opacity: 1; }
+
+        @keyframes spinRing {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* --- NEW THEME-ADAPTED FOOTER (Based on Restaurant Design) --- */
+        footer {
+            background-color: var(--footer-bg);
+            /* Adding a subtle gradient to match the tech theme while keeping the deep structure */
+            background: linear-gradient(to bottom, #0b0c14, #050508);
+            color: #fff;
+            padding-top: 80px;
+            position: relative;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* Optional: Top decorative line for the footer area */
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent-purple));
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            /* Layout: Left (Brand), Middle (Links), Right (Contact/Newsletter) */
+            grid-template-columns: 1.5fr 1fr 1.5fr;
+            gap: 60px;
+            padding-bottom: 60px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* --- LEFT COLUMN (BRAND & SOCIAL) --- */
+        .footer-col-brand h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-col-brand h2 i {
+            color: var(--primary);
+        }
+
+        .footer-desc {
+            color: #a0a0a0;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .social-btn:hover {
+            background: var(--primary);
+            color: #000;
+            transform: translateY(-3px);
+            box-shadow: 0 0 15px rgba(15, 188, 249, 0.4);
+            border-color: var(--primary);
+        }
+
+        /* --- MIDDLE COLUMN (QUICK LINKS) --- */
+        .footer-col-links h3 {
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 25px;
+            border-bottom: 2px solid transparent;
+            display: inline-block;
+        }
+
+        .footer-links-list {
+            list-style: none;
+        }
+
+        .footer-links-list li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links-list a {
+            color: #a0a0a0;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-links-list a i {
+            margin-right: 10px;
+            font-size: 0.8rem;
+            color: var(--accent-purple);
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .footer-links-list a:hover {
+            color: var(--primary);
+            padding-left: 8px;
+        }
+
+        .footer-links-list a:hover i {
+            opacity: 1;
+            margin-right: 15px;
+        }
+
+        /* --- RIGHT COLUMN (CONTACT & NEWSLETTER) --- */
+        .footer-col-info h3 {
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 25px;
+        }
+
+        .contact-info-list {
+            list-style: none;
+            margin-bottom: 35px;
+        }
+
+        .contact-info-list li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            color: #a0a0a0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .contact-info-list li i {
+            color: var(--primary);
+            margin-right: 15px;
+            margin-top: 5px;
+        }
+
+        /* Newsletter Box */
+        .newsletter-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 20px;
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Subtle glow effect */
+        .newsletter-box::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(15, 188, 249, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s;
+            pointer-events: none;
+        }
+
+        .newsletter-box:hover::after {
+            opacity: 1;
+        }
+
+        .newsletter-title {
+            font-family: 'Courgette', cursive;
+            font-size: 1.4rem;
+            color: #fff;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+            flex-direction: column;
+        }
+
+        .newsletter-input {
+            background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 12px 15px;
+            border-radius: 8px;
+            color: #fff;
+            outline: none;
+            transition: border-color 0.3s;
+            width: 100%;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .newsletter-input:focus {
+            border-color: var(--primary);
+        }
+
+        .newsletter-btn {
+            background: linear-gradient(135deg, var(--accent-purple), #8e44ad);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .newsletter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(155, 89, 182, 0.3);
+        }
+
+        /* --- COPYRIGHT BOTTOM --- */
+        .footer-bottom {
+            background: rgba(0,0,0,0.3);
+            padding: 20px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .copyright-text {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Responsiveness for Footer */
+        @media (max-width: 992px) {
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+            .footer-col-brand {
+                grid-column: 1 / -1; /* Brand takes full width on top */
+                text-align: center;
+                margin-bottom: 20px;
+            }
+            .footer-col-brand h2 { justify-content: center; }
+            .social-icons { justify-content: center; }
+            .footer-col-info { grid-column: 1 / -1; }
+        }
+
+        @media (max-width: 600px) {
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .footer-col-brand { text-align: left; }
+            .footer-col-brand h2 { justify-content: flex-start; }
+            .social-icons { justify-content: flex-start; }
+        }
+
+
+        /* Other existing styles */
+        .testimonial-section { position: relative; padding: 120px 0; background: linear-gradient(to bottom, #0f1016, #16213e); z-index: 1; overflow: hidden; }
+        .testimonial-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; }
+        .testimonial-wrapper { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 60px; }
+        .testimonial-img-box { flex: 1; position: relative; z-index: 2; }
+        .testimonial-img {
+            width: 100%; max-width: 450px; border-radius: 20px; box-shadow: 20px 20px 0px rgba(15, 188, 249, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.1); object-fit: cover; aspect-ratio: 3/4;
+            animation: floatImage 6s ease-in-out infinite; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes floatImage { 0% { transform: translateY(0px); } 50% { transform: translateY(-20px); } 100% { transform: translateY(0px); } }
+        .testimonial-img:hover { transform: scale(1.05) translateY(-25px); box-shadow: 0 30px 40px rgba(15, 188, 249, 0.3); border-color: var(--primary, #0fbcf9); }
+        .testimonial-content-box { flex: 1.2; position: relative; z-index: 2; }
+        .quote-icon { font-size: 5rem; color: rgba(162, 155, 254, 0.1); position: absolute; top: -40px; left: -20px; z-index: -1; font-family: serif; }
+        .testimonial-quote { font-size: 1.6rem; line-height: 1.8; color: #e0e0e0; font-style: italic; margin-bottom: 40px; position: relative; z-index: 1; }
+        .author-info { display: flex; align-items: center; gap: 20px; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 30px; }
+        .author-name { font-family: 'Courgette', cursive; font-size: 2rem; color: #fff; font-weight: bold; background: linear-gradient(to right, #fff, #a29bfe); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .author-role { font-size: 1rem; color: var(--primary, #0fbcf9); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+
+        .get-started-section {
+            position: relative; padding: 140px 0;
+            background-image: url('https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover; background-position: center; background-repeat: no-repeat; background-attachment: fixed; z-index: 1; overflow: hidden;
+        }
+        .get-started-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(180deg, rgba(15, 22, 36, 0.8) 0%, rgba(15, 22, 36, 0.95) 100%); z-index: 1; }
+        .gs-container { max-width: 900px; margin: 0 auto; padding: 0 20px; text-align: center; position: relative; z-index: 2; }
+        .gs-content-box { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); padding: 60px 40px; border-radius: 24px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5); transition: transform 0.3s ease; }
+        .gs-content-box:hover { transform: translateY(-5px); border-color: rgba(15, 188, 249, 0.3); }
+        .gs-title { font-family: 'Courgette', cursive; font-size: 3.5rem; color: #fff; margin-bottom: 20px; background: linear-gradient(to right, #fff, #0fbcf9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1.2; }
+        .gs-text { font-size: 1.2rem; color: #dfe6e9; margin-bottom: 40px; line-height: 1.8; }
+        .gs-cta-btn { display: inline-block; background: linear-gradient(135deg, #9b59b6, #8e44ad); color: white; text-decoration: none; padding: 20px 60px; font-size: 1.3rem; font-weight: bold; border-radius: 50px; box-shadow: 0 10px 20px rgba(155, 89, 182, 0.4); transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 1px; }
+        .gs-cta-btn:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 20px 40px rgba(155, 89, 182, 0.6); background: linear-gradient(135deg, #8e44ad, #9b59b6); }
+        
+        .blog-section { padding: 120px 0; background: #121225; position: relative; overflow: hidden; }
+        .blog-section::before { content: ''; position: absolute; top: -50px; right: -50px; width: 300px; height: 300px; background: radial-gradient(circle, rgba(15, 188, 249, 0.1) 0%, transparent 70%); border-radius: 50%; z-index: 1; }
+        .blog-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 2; display: flex; gap: 50px; align-items: flex-start; }
+        .blog-sidebar { flex: 0 0 320px; position: sticky; top: 120px; }
+        .sidebar-title { font-family: 'Courgette', cursive; font-size: 2.8rem; color: #fff; margin-bottom: 15px; background: linear-gradient(to right, #fff, #a29bfe); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .sidebar-desc { color: #b2bec3; margin-bottom: 40px; line-height: 1.7; }
+        .newsletter-box { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.05); padding: 30px; border-radius: 20px; }
+        .newsletter-box h4 { color: #fff; font-size: 1.4rem; margin-bottom: 20px; font-family: 'Courgette', cursive; }
+        .newsletter-form { display: flex; flex-direction: column; gap: 15px; }
+        .newsletter-input { background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); padding: 15px; border-radius: 10px; color: #fff; font-size: 1rem; outline: none; transition: border-color 0.3s; }
+        .newsletter-input:focus { border-color: var(--primary, #0fbcf9); }
+        .newsletter-btn { background: linear-gradient(135deg, #9b59b6, #8e44ad); color: white; border: none; padding: 15px; border-radius: 10px; font-weight: bold; cursor: pointer; transition: all 0.3s; text-transform: uppercase; letter-spacing: 1px; }
+        .newsletter-btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(155, 89, 182, 0.4); }
+        .blog-content-area { flex: 1; position: relative; }
+        .blog-slider-wrapper { overflow: hidden; padding: 10px 0 40px 0; position: relative; }
+        .blog-slider-track { display: flex; gap: 30px; transition: transform 0.5s ease-in-out; }
+        .blog-card { background: #1e1e2e; border-radius: 15px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.05); flex: 0 0 calc(33.333% - 20px); display: flex; flex-direction: column; }
+        .blog-img-wrapper { width: 100%; height: 200px; overflow: hidden; position: relative; }
+        .blog-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .blog-card:hover .blog-img { transform: scale(1.1); }
+        .blog-info { padding: 25px; display: flex; flex-direction: column; flex-grow: 1; }
+        .blog-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; font-size: 0.85rem; color: #a4b0be; }
+        .blog-category { color: var(--primary, #0fbcf9); font-weight: bold; text-transform: uppercase; letter-spacing: 1px; }
+        .blog-title { font-family: 'Courgette', cursive; font-size: 1.5rem; color: #fff; margin-bottom: 15px; line-height: 1.4; transition: color 0.3s; }
+        .blog-card:hover .blog-title { color: var(--primary, #0fbcf9); }
+        .read-more { margin-top: auto; color: #fff; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; transition: gap 0.3s; }
+        .blog-card:hover .read-more { gap: 12px; color: var(--primary, #0fbcf9); }
+        .blog-card:hover .read-more i { transform: translateX(5px); }
+        .slider-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 50px; height: 50px; border-radius: 50%; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(5px); border: 1px solid rgba(255, 255, 255, 0.2); color: white; font-size: 1.2rem; cursor: pointer; z-index: 10; display: flex; align-items: center; justify-content: center; transition: all 0.3s; }
+        .slider-btn:hover { background: var(--primary, #0fbcf9); border-color: var(--primary, #0fbcf9); box-shadow: 0 0 15px rgba(15, 188, 249, 0.4); }
+        .slider-btn.prev { left: -20px; }
+        .slider-btn.next { right: -20px; }
+        
+        .mobile-menu-btn { display: none; background: none; border: none; color: white; font-size: 24px; cursor: pointer; }
+
+        @media (max-width: 992px) {
+            .typewriter h1 { font-size: 3.5rem; }
+            .hero p { font-size: 1.2rem; }
+            .hero-glass-card { padding: 40px 20px; }
+            .nav-links { display: none; }
+            .mobile-menu-btn { display: block; }
+            .section-title h2 { font-size: 2.5rem; }
+            .unique-card { height: 300px; }
+            .stats-title { font-size: 2.5rem; }
+            .stat-number { font-size: 2.8rem; }
+            .new-stats-grid { gap: 25px; }
+            .stat-card { padding: 30px 20px; }
+            .blog-container { flex-direction: column; }
+            .blog-sidebar { width: 100%; flex: none; position: relative; top: 0; margin-bottom: 50px; text-align: center; }
+            .newsletter-box { max-width: 500px; margin: 0 auto; }
+            .sidebar-title { font-size: 2.2rem; }
+            .blog-card { flex: 0 0 calc(50% - 15px); }
+            .slider-btn.prev { left: 0; }
+            .slider-btn.next { right: 0; }
+        }
+
+        @media (max-width: 600px) {
+            .blog-card { flex: 0 0 100%; }
+            .gs-cta-btn { display: block; width: 100%; max-width: 320px; margin: 0 auto; padding: 15px 0; font-size: 1.1rem; white-space: nowrap; }
+        }
+    </style>
+    <script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+
+<body>
+    <!-- GLOBAL BACKGROUND ELEMENTS -->
+    <div class="electric-bg"></div>
+    
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                     <img style="height: 60px;" src="cropped-gem3.webp" alt="GemWorky Logo">
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#" class="active">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="Protflio">Protflio</a></li>
+                    <li><a href="Blogs">Blogs</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+                <a href="#" class="cta-button">Sign Up</a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <!-- Background Slider -->
+        <div class="hero-bg-slider">
+            <div class="hero-bg-slide active" style="background-image: url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=1920&auto=format&fit=crop');"></div>
+            <div class="hero-bg-slide" style="background-image: url('https://images.unsplash.com/photo-1573408301185-9146fe634ad0?q=80&w=1920&auto=format&fit=crop');"></div>
+            <div class="hero-bg-slide" style="background-image: url('https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=1920&auto=format&fit=crop');"></div>
+             <div class="hero-bg-slide" style="background-image: url('https://images.unsplash.com/photo-1611591437281-460bfbe1220a?q=80&w=1920&auto=format&fit=crop');"></div>
+        </div>
+        
+        <!-- Dark Overlay -->
+        <div class="hero-overlay"></div>
+
+        <div class="container">
+            <div class="hero-content">
+                <!-- Glassmorphism Container -->
+                <div class="hero-glass-card" data-aos="fade-up">
+                    <div class="hero-text">
+                        <div class="typewriter-container">
+                            <h1><span id="typewriter-text"></span><span class="cursor">&nbsp;</span></h1>
+                        </div>
+                        <p>Business Value Through Digital Solutions. GemWorky provides cutting-edge tools for 3D jewelry design, inventory management, and digital marketing.</p>
+                        
+                        <div class="hero-buttons">
+                            <a href="#" class="cta-button">Get Started</a>
+                            <a href="#services" class="secondary-button">View Services</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Down Indicator -->
+        <a href="#services" class="scroll-down">
+            <i class="fas fa-chevron-down"></i>
+        </a>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Our Premium Services</h2>
+                <p>Empowering jewelers with state-of-the-art digital tools tailored for the modern market.</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- Card 1 -->
+                <div class="unique-card" data-aos="fade-up" data-aos-delay="0" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1000&auto=format&fit=crop');">
+                    <div class="card-overlay"></div>
+                    <span class="border-line bl-top"></span><span class="border-line bl-right"></span><span class="border-line bl-bottom"></span><span class="border-line bl-left"></span>
+                    <div class="card-content">
+                        <div class="icon-box"><i class="fas fa-laptop-code"></i></div>
+                        <h3>Web Development</h3>
+                        <p>Stunning, responsive websites designed specifically for jewelry stores to showcase your brilliance.</p>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="unique-card" data-aos="fade-up" data-aos-delay="100" style="background-image: url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1000&auto=format&fit=crop');">
+                    <div class="card-overlay"></div>
+                    <span class="border-line bl-top"></span><span class="border-line bl-right"></span><span class="border-line bl-bottom"></span><span class="border-line bl-left"></span>
+                    <div class="card-content">
+                        <div class="icon-box"><i class="fas fa-cubes"></i></div>
+                        <h3>3D CAD Design</h3>
+                        <p>Advanced computer-aided design tools allowing you to create custom jewelry pieces with precision.</p>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="unique-card" data-aos="fade-up" data-aos-delay="200" style="background-image: url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=1000&auto=format&fit=crop');">
+                    <div class="card-overlay"></div>
+                    <span class="border-line bl-top"></span><span class="border-line bl-right"></span><span class="border-line bl-bottom"></span><span class="border-line bl-left"></span>
+                    <div class="card-content">
+                        <div class="icon-box"><i class="fas fa-warehouse"></i></div>
+                        <h3>Inventory Management</h3>
+                        <p>Smart tracking systems for diamonds and gemstones, ensuring you never lose track of your stock.</p>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="unique-card" data-aos="fade-up" data-aos-delay="300" style="background-image: url('https://images.unsplash.com/photo-1533750349088-cd871a92f312?q=80&w=1000&auto=format&fit=crop');">
+                    <div class="card-overlay"></div>
+                    <span class="border-line bl-top"></span><span class="border-line bl-right"></span><span class="border-line bl-bottom"></span><span class="border-line bl-left"></span>
+                    <div class="card-content">
+                        <div class="icon-box"><i class="fas fa-bullhorn"></i></div>
+                        <h3>Digital Marketing</h3>
+                        <p>Targeted social media and SEO strategies to put your brand in front of high-value customers.</p>
+                    </div>
+                </div>
+                <!-- Card 5 -->
+                <div class="unique-card" data-aos="fade-up" data-aos-delay="400" style="background-image: url('https://images.unsplash.com/photo-1556742049-0cfed4f7a07d?q=80&w=1000&auto=format&fit=crop');">
+                    <div class="card-overlay"></div>
+                    <span class="border-line bl-top"></span><span class="border-line bl-right"></span><span class="border-line bl-bottom"></span><span class="border-line bl-left"></span>
+                    <div class="card-content">
+                        <div class="icon-box"><i class="fas fa-shopping-cart"></i></div>
+                        <h3>E-Commerce Setup</h3>
+                        <p>Seamless integration with major marketplaces to boost your online sales and visibility.</p>
+                    </div>
+                </div>
+                <!-- Card 6 -->
+                <div class="unique-card" data-aos="fade-up" data-aos-delay="500" style="background-image: url('https://images.unsplash.com/photo-1626785774573-4b799315345d?q=80&w=1000&auto=format&fit=crop');">
+                    <div class="card-overlay"></div>
+                    <span class="border-line bl-top"></span><span class="border-line bl-right"></span><span class="border-line bl-bottom"></span><span class="border-line bl-left"></span>
+                    <div class="card-content">
+                        <div class="icon-box"><i class="fas fa-fingerprint"></i></div>
+                        <h3>Branding & Identity</h3>
+                        <p>Create a lasting impression with our custom logo design and visual identity services.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT US SECTION -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="about-content-wrapper" data-aos="fade-up">
+                <h2>About <span>GemWorky</span></h2>
+                <p>
+                    At GemWorky, we are passionate about bridging the gap between traditional artistry and modern technology. Our mission is to help diamond jewelers thrive in the digital age by providing tools that simplify operations and amplify beauty.
+                </p>
+                <p>
+                    Founded by a team of tech enthusiasts and jewelry designers, we understand the nuances of the industry. From the initial sketch to the final sale, our platform supports every step of the journey, ensuring that your brilliance shines through every pixel.
+                </p>
+
+                <!-- Keeping original About stats for variation -->
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <h3>500+</h3>
+                        <p>Jewelers Served</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>$10M+</h3>
+                        <p>Revenue Generated</p>
+                    </div>
+                </div>
+                
+                <p style="margin-top: 60px; font-size: 1.1rem; color: #ccc; letter-spacing: 0.5px;">
+                    Trusted Partner. Proven Expertise.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW DYNAMIC STATS SECTION (FIXED) -->
+    <section class="stats-section" id="stats">
+        <div class="stats-container">
+            
+            <!-- SECTION HEADING -->
+            <div class="stats-header" data-aos="fade-up">
+                <h2 class="stats-title">Our Performance</h2>
+                <p class="stats-subtitle">Excellence measured in percentages, driven by results.</p>
+            </div>
+
+            <!-- STATS GRID -->
+            <div class="new-stats-grid">
+                
+                <!-- Stat 1 -->
+                <div class="stat-card">
+                    <div class="corner-tr"></div><div class="corner-bl"></div>
+                    <div class="icon-wrapper">
+                        <i class="fas fa-heart stat-icon"></i>
+                    </div>
+                    <!-- TARGET: 98 -->
+                    <div class="stat-number" data-target="98" data-suffix="%">0%</div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-label">Client Satisfaction</div>
+                </div>
+
+                <!-- Stat 2 -->
+                <div class="stat-card">
+                    <div class="corner-tr"></div><div class="corner-bl"></div>
+                    <div class="icon-wrapper">
+                        <i class="fas fa-chart-pie stat-icon"></i>
+                    </div>
+                    <!-- TARGET: 95 -->
+                    <div class="stat-number" data-target="95" data-suffix="%">0%</div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-label">Success Rate</div>
+                </div>
+
+                <!-- Stat 3 -->
+                <div class="stat-card">
+                    <div class="corner-tr"></div><div class="corner-bl"></div>
+                    <div class="icon-wrapper">
+                        <i class="fas fa-shield-alt stat-icon"></i>
+                    </div>
+                    <!-- TARGET: 97 -->
+                    <div class="stat-number" data-target="97" data-suffix="%">0%</div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-label">Commitment To Quality</div>
+                </div>
+
+                <!-- Stat 4 -->
+                <div class="stat-card">
+                    <div class="corner-tr"></div><div class="corner-bl"></div>
+                    <div class="icon-wrapper">
+                        <i class="fas fa-lightbulb stat-icon"></i>
+                    </div>
+                    <!-- TARGET: 92 -->
+                    <div class="stat-number" data-target="92" data-suffix="%">0%</div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-label">Innovation & Adaptibility</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <br>
+    <!-- Paste this section just before the Footer -->
+<section class="testimonial-section">
+    <div class="testimonial-container">
+        <div class="testimonial-wrapper" data-aos="fade-up">
+            
+            <!-- Left Side: Image -->
+            <div class="testimonial-img-box">
+                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1000&auto=format&fit=crop" 
+                     alt="Kevin Lynch" 
+                     class="testimonial-img">
+            </div>
+
+            <!-- Right Side: Content -->
+            <div class="testimonial-content-box">
+                <i class="fas fa-quote-left quote-icon"></i>
+                
+                <p class="testimonial-quote">
+                    "The origin of wrong ideas is often the fear of trying something new. At GemWorky, we embrace the happiness seeker's doctrine—finding brilliance in every pixel and value in every interaction. Trust is the new currency."
+                </p>
+
+                <div class="author-info">
+                    <div>
+                        <h3 class="author-name">Kevin Lynch</h3>
+                        <span class="author-role">Entrepreneur</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- ================= HTML STRUCTURE (SAME) ================= -->
+<section class="get-started-section">
+    <div class="get-started-overlay"></div>
+
+    <div class="gs-container">
+        <div class="gs-content-box" data-aos="zoom-in">
+            <h2 class="gs-title">Ready to Elevate Your Brand?</h2>
+            <p class="gs-text">
+                Join 500+ jewelers who are already transforming their business with GemWorky. 
+                Start your journey towards digital excellence today.
+            </p>
+            <a href="#" class="gs-cta-btn">Get Started Now</a>
+        </div>
+    </div>
+</section>
+
+
+<!-- ================= HTML STRUCTURE ================= -->
+<section class="blog-section" id="blog">
+    <div class="blog-container">
+        
+        <!-- LEFT SIDEBAR -->
+        <aside class="blog-sidebar" data-aos="fade-right">
+            <h2 class="sidebar-title">Our Blog</h2>
+            <p class="sidebar-desc">
+                Stay updated with the latest trends in jewelry technology, 3D design, and digital marketing strategies.
+            </p>
+
+            <div class="newsletter-box">
+                <h4>Join Newsletter</h4>
+                <p style="color: #ccc; font-size: 0.9rem; margin-bottom: 15px;">
+                    Get the latest insights directly to your inbox.
+                </p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed successfully!');">
+                    <input type="email" placeholder="Your Email Address" class="newsletter-input" required>
+                    <button type="submit" class="newsletter-btn">Join Now</button>
+                </form>
+            </div>
+        </aside>
+
+        <!-- RIGHT SLIDER AREA -->
+        <div class="blog-content-area" data-aos="fade-left">
+            
+            <div class="blog-slider-wrapper">
+                <!-- Buttons -->
+                <button class="slider-btn prev"><i class="fas fa-chevron-left"></i></button>
+                <button class="slider-btn next"><i class="fas fa-chevron-right"></i></button>
+
+                <!-- Track -->
+                <div class="blog-slider-track">
+                    
+                    <!-- Card 1 -->
+                    <article class="blog-card">
+                        <div class="blog-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?q=80&w=1000&auto=format&fit=crop" alt="Design" class="blog-img">
+                        </div>
+                        <div class="blog-info">
+                            <div class="blog-meta">
+                                <span class="blog-category">Design</span>
+                                <span class="blog-date">Jan 4, 2025</span>
+                            </div>
+                            <h3 class="blog-title">Rest During Working Hours</h3>
+                            <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+
+                    <!-- Card 2 -->
+                    <article class="blog-card">
+                        <div class="blog-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1000&auto=format&fit=crop" alt="Marketing" class="blog-img">
+                        </div>
+                        <div class="blog-info">
+                            <div class="blog-meta">
+                                <span class="blog-category">Develop</span>
+                                <span class="blog-date">Dec 28, 2024</span>
+                            </div>
+                            <h3 class="blog-title">Do Digital Marketing In 2025</h3>
+                            <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+
+                    <!-- Card 3 -->
+                    <article class="blog-card">
+                        <div class="blog-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1000&auto=format&fit=crop" alt="Security" class="blog-img">
+                        </div>
+                        <div class="blog-info">
+                            <div class="blog-meta">
+                                <span class="blog-category">Security</span>
+                                <span class="blog-date">Dec 15, 2024</span>
+                            </div>
+                            <h3 class="blog-title">Cyber Security Trends</h3>
+                            <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+
+                    <!-- Card 4 (New for slider) -->
+                    <article class="blog-card">
+                        <div class="blog-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1000&auto=format&fit=crop" alt="Jewelry" class="blog-img">
+                        </div>
+                        <div class="blog-info">
+                            <div class="blog-meta">
+                                <span class="blog-category">Trends</span>
+                                <span class="blog-date">Nov 20, 2024</span>
+                            </div>
+                            <h3 class="blog-title">Future of Jewelry CAD</h3>
+                            <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= JAVASCRIPT LOGIC ================= -->
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const track = document.querySelector('.blog-slider-track');
+        const prevBtn = document.querySelector('.prev');
+        const nextBtn = document.querySelector('.next');
+        const cards = document.querySelectorAll('.blog-card');
+        
+        let currentIndex = 0;
+        
+        // Function to get visible cards count based on screen width
+        const getCardsPerView = () => {
+            if (window.innerWidth <= 600) return 1;
+            if (window.innerWidth <= 992) return 2;
+            return 3;
+        };
+
+        let cardsPerView = getCardsPerView();
+        let cardWidth = cards[0].offsetWidth + 30; // 30 is gap
+
+        // Handle Window Resize
+        window.addEventListener('resize', () => {
+            cardsPerView = getCardsPerView();
+            cardWidth = cards[0].offsetWidth + 30;
+            // Reset to start to avoid layout breaking
+            currentIndex = 0;
+            updateSlider();
+        });
+
+        const updateSlider = () => {
+            // Max index calculation
+            const maxIndex = cards.length - cardsPerView;
+            if (currentIndex < 0) currentIndex = 0;
+            if (currentIndex > maxIndex) currentIndex = maxIndex;
+
+            const translateX = -(currentIndex * cardWidth);
+            track.style.transform = `translateX(${translateX}px)`;
+
+            // Button states
+            prevBtn.style.opacity = currentIndex === 0 ? '0.5' : '1';
+            prevBtn.style.pointerEvents = currentIndex === 0 ? 'none' : 'auto';
+            
+            nextBtn.style.opacity = currentIndex === maxIndex ? '0.5' : '1';
+            nextBtn.style.pointerEvents = currentIndex === maxIndex ? 'none' : 'auto';
+        };
+
+        // Click Events
+        nextBtn.addEventListener('click', () => {
+            currentIndex++;
+            updateSlider();
+        });
+
+        prevBtn.addEventListener('click', () => {
+            currentIndex--;
+            updateSlider();
+        });
+
+        // Initialize
+        updateSlider();
+    });
+</script>
+
+    <!-- ======================================================= -->
+    <!-- NEW THEME-ADAPTED FOOTER (Structure like Restaurant) -->
+    <!-- ======================================================= -->
+    <footer>
+        <div class="footer-container">
+            
+            <!-- COLUMN 1: BRAND & SOCIALS -->
+            <div class="footer-col-brand">
+                <h2><i class="fas fa-gem"></i> GemWorky</h2>
+                <p class="footer-desc">
+                    Modern financial and design solutions for forward-thinking jewelers. We bridge the gap between traditional artistry and digital innovation.
+                </p>
+                <div class="social-icons">
+                    <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <!-- COLUMN 2: QUICK LINKS -->
+            <div class="footer-col-links">
+                <h3>Quick Links</h3>
+                <ul class="footer-links-list">
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="#services"><i class="fas fa-chevron-right"></i> Our Menu (Services)</a></li>
+                    <li><a href="#about"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Portfolio (Gallery)</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- COLUMN 3: CONTACT INFO & NEWSLETTER -->
+            <div class="footer-col-info">
+                <h3>Contact Info</h3>
+                <ul class="contact-info-list">
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>123 Gourmet Street, Techville, Silicon Valley, CA 94000</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-phone-alt"></i>
+                        <span>+1 (555) 123-4567</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <span>info@gemworky.com</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-clock"></i>
+                        <span>Open: Mon-Fri, 9:00 AM - 6:00 PM</span>
+                    </li>
+                </ul>
+
+                <div class="newsletter-box">
+                    <span class="newsletter-title">Newsletter</span>
+                    <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed!');">
+                        <input type="email" class="newsletter-input" placeholder="Enter your email" required>
+                        <button type="submit" class="newsletter-btn"><i class="fas fa-paper-plane"></i> Subscribe</button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <p class="copyright-text">&copy; 2025 GemWorky. All Rights Reserved. Designed with <i class="fas fa-heart" style="color: var(--accent-purple)"></i> by GemWorky Team.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({pageLanguage: 'en', layout: google.translate.TranslateElement.InlineLayout.SIMPLE}, 'google_translate_element');
+        }
+    </script>
+    
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) header.style.background = 'rgba(26, 26, 46, 0.95)';
+            else header.style.background = 'rgba(26, 26, 46, 0.8)'; 
+        });
+
+        // --- BACKGROUND SLIDER LOGIC --- 
+        const bgSlides = document.querySelectorAll('.hero-bg-slide');
+        let currentBgIndex = 0;
+
+        function nextBgSlide() {
+            bgSlides[currentBgIndex].classList.remove('active');
+            currentBgIndex = (currentBgIndex + 1) % bgSlides.length;
+            bgSlides[currentBgIndex].classList.add('active');
+        }
+
+        setInterval(nextBgSlide, 5000);
+
+        // --- TYPEWRITER LOGIC ---
+        const textElement = document.getElementById('typewriter-text');
+        const phrases = [
+            "Helping Diamond Jewelers Thrive Online",
+            "Business Value Through Digital Solutions",
+            "3D Design & Inventory Management",
+            "Elevate Your Jewelry Brand"
+        ];
+        
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        let typeSpeed = 100;
+
+        function type() {
+            const currentPhrase = phrases[phraseIndex];
+            
+            if (isDeleting) {
+                textElement.textContent = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+                typeSpeed = 50;
+            } else {
+                textElement.textContent = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+                typeSpeed = 100;
+            }
+
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                isDeleting = true;
+                typeSpeed = 2000; 
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                typeSpeed = 500;
+            }
+
+            setTimeout(type, typeSpeed);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', type); 
+
+        // Mobile Menu
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.querySelector('.nav-links');
+        mobileBtn.addEventListener('click', () => {
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            if(navLinks.style.display === 'flex'){
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute'; navLinks.style.top = '80px';
+                navLinks.style.left = '0'; navLinks.style.width = '100%';
+                navLinks.style.background = 'rgba(26, 26, 46, 0.95)';
+                navLinks.style.padding = '25px'; navLinks.style.borderBottom = '1px solid rgba(255,255,255,0.1)';
+            }
+        });
+
+        // --- DYNAMIC COUNTER LOGIC (NEW) ---
+        document.addEventListener("DOMContentLoaded", () => {
+            const counters = document.querySelectorAll('.stat-number');
+            const speed = 150; 
+
+            const animateCounters = () => {
+                counters.forEach(counter => {
+                    const updateCount = () => {
+                        const target = +counter.getAttribute('data-target');
+                        const prefix = counter.getAttribute('data-prefix') || '';
+                        const suffix = counter.getAttribute('data-suffix') || '';
+                        
+                        const currentText = counter.innerText.replace(/[^0-9]/g, '');
+                        const count = +currentText;
+
+                        const inc = target / speed;
+
+                        if (count < target) {
+                            counter.innerText = prefix + Math.ceil(count + inc) + suffix;
+                            setTimeout(updateCount, 20);
+                        } else {
+                            counter.innerText = prefix + target + suffix;
+                        }
+                    };
+                    updateCount();
+                });
+            };
+
+            let counted = false;
+            const statsSection = document.querySelector('.stats-section');
+            
+            // Intersection Observer for smooth trigger
+            const observer = new IntersectionObserver((entries) => {
+                if(entries[0].isIntersecting && !counted) {
+                    animateCounters();
+                    counted = true;
+                }
+            }, { threshold: 0.4 });
+
+            if(statsSection) {
+                observer.observe(statsSection);
+            }
+        });
+    </script>
+</body>
+</html> 
